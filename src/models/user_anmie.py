@@ -1,4 +1,4 @@
-from sqlalchemy import UniqueConstraint, Enum, func
+from sqlalchemy import ForeignKey, UniqueConstraint, Enum, func
 from sqlalchemy.orm import mapped_column, Mapped
 from src.core import Base
 from typing import Optional, List
@@ -21,4 +21,11 @@ class UserAnime(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), server_onupdate=func.now())
     
-    
+    user_id: Mapped[int] = mapped_column(ForeignKey(
+        "users.id", ondelete="CASCADE"),
+         index=True
+    )
+    title_id: Mapped[int] = mapped_column(ForeignKey(
+        "anime_titles.id", ondelete="CASCADE"),
+         index=True
+    )

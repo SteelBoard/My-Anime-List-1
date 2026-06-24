@@ -14,5 +14,5 @@ class Review(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now(), server_onupdate=func.now())
     
-    user_id: Mapped[int] = mapped_column(ForeignKey("user_animes.id", onupdate="CASCADE"), index=True)
+    user_anime_id: Mapped[int] = mapped_column(ForeignKey("user_animes.id", onupdate="CASCADE", ondelete="CASCADE"), index=True)
     
