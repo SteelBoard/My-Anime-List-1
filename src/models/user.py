@@ -9,7 +9,7 @@ class User(Base):
     
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     login: Mapped[str] = mapped_column(unique=True)
-    password_hash: Mapped[str]
+    password_hash: Mapped[str] = mapped_column(nullable=False)
     is_block: Mapped[bool] = mapped_column(default=False)
     
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
